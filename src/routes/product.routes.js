@@ -15,4 +15,7 @@ router.post("/", productController.createProduct);
 // PUT /products/:id - update an existing product
 router.put("/:id", productController.updateProduct);
 
+// DELETE /products/:id - delete a product
+router.delete("/:id", productController.deleteProduct);
+
 module.exports = router;

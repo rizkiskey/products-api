@@ -38,9 +38,22 @@ const update = (id, { name, price, stock }) => {
   return updatedProduct;
 };
 
+// Delete a product by ID, return true if deleted or false if not found
+const remove = (id) => {
+  const index = products.findIndex((product) => product.id === id);
+
+  if (index === -1) {
+    return false;
+  }
+
+  products.splice(index, 1);
+  return true;
+};
+
 module.exports = {
   getAll,
   getById,
   create,
   update,
+  remove,
 };

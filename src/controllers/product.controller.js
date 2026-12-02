@@ -87,9 +87,29 @@ const updateProduct = (req, res) => {
   res.status(200).json(updatedProduct);
 };
 
+// Handle DELETE /products/:id
+const deleteProduct = (req, res) => {
+  const id = Number(req.params.id);
+
+  // Reject IDs that are not positive integers
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ message: "Invalid product ID" });
+  }
+
+  const deleted = productService.remove(id);
+
+  if (!deleted) {
+    return res.status(404).json({ message: "Product not found" });
+  }
+
+  // 204 means success with no response body
+  res.status(204).send();
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
   updateProduct,
+  deleteProduct,
 };
