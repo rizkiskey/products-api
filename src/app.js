@@ -1,5 +1,9 @@
 const express = require("express");
 const productRoutes = require("./routes/product.routes");
+const {
+  notFoundHandler,
+  errorHandler,
+} = require("./middlewares/error.middleware");
 
 const app = express();
 
@@ -13,5 +17,11 @@ app.get("/health", (req, res) => {
 
 // Mount product routes
 app.use("/products", productRoutes);
+
+// Handle unknown routes (must come after all routes)
+app.use(notFoundHandler);
+
+// Handle errors (must be the last middleware)
+app.use(errorHandler);
 
 module.exports = app;
