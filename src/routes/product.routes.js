@@ -9,4 +9,7 @@ router.get("/", productController.getAllProducts);
 // GET /products/:id - get a single product
 router.get("/:id", productController.getProductById);
 
+// POST /products - create a new product
+router.post("/", productController.createProduct);
+
 module.exports = router;

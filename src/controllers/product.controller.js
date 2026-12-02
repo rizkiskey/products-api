@@ -1,5 +1,25 @@
 const productService = require("../services/product.service");
 
+// Validate product payload and return a list of error messages
+const validateProduct = (body) => {
+  const errors = [];
+  const { name, price, stock } = body || {};
+
+  if (typeof name !== "string" || name.trim() === "") {
+    errors.push("name is required and must be a non-empty string");
+  }
+
+  if (typeof price !== "number" || !Number.isFinite(price) || price < 0) {
+    errors.push("price is required and must be a non-negative number");
+  }
+
+  if (!Number.isInteger(stock) || stock < 0) {
+    errors.push("stock is required and must be a non-negative integer");
+  }
+
+  return errors;
+};
+
 // Handle GET /products
 const getAllProducts = (req, res) => {
   const products = productService.getAll();
@@ -24,7 +44,22 @@ const getProductById = (req, res) => {
   res.status(200).json(product);
 };
 
+// Handle POST /products
+const createProduct = (req, res) => {
+  const errors = validateProduct(req.body);
+
+  if (errors.length > 0) {
+    return res.status(400).json({ message: "Validation failed", errors });
+  }
+
+  const { name, price, stock } = req.body;
+  const newProduct = productService.create({ name: name.trim(), price, stock });
+
+  res.status(201).json(newProduct);
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
+  createProduct,
 };

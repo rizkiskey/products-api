@@ -5,6 +5,9 @@ let products = [
   { id: 3, name: "USB-C Hub", price: 39.0, stock: 80 },
 ];
 
+// Track the next ID to assign to a new product
+let nextId = 4;
+
 // Return all products
 const getAll = () => {
   return products;
@@ -15,7 +18,15 @@ const getById = (id) => {
   return products.find((product) => product.id === id);
 };
 
+// Create a new product and return it
+const create = ({ name, price, stock }) => {
+  const newProduct = { id: nextId++, name, price, stock };
+  products.push(newProduct);
+  return newProduct;
+};
+
 module.exports = {
   getAll,
   getById,
+  create,
 };
