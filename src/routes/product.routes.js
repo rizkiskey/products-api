@@ -12,4 +12,7 @@ router.get("/:id", productController.getProductById);
 // POST /products - create a new product
 router.post("/", productController.createProduct);
 
+// PUT /products/:id - update an existing product
+router.put("/:id", productController.updateProduct);
+
 module.exports = router;

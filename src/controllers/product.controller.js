@@ -58,8 +58,38 @@ const createProduct = (req, res) => {
   res.status(201).json(newProduct);
 };
 
+// Handle PUT /products/:id
+const updateProduct = (req, res) => {
+  const id = Number(req.params.id);
+
+  // Reject IDs that are not positive integers
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ message: "Invalid product ID" });
+  }
+
+  const errors = validateProduct(req.body);
+
+  if (errors.length > 0) {
+    return res.status(400).json({ message: "Validation failed", errors });
+  }
+
+  const { name, price, stock } = req.body;
+  const updatedProduct = productService.update(id, {
+    name: name.trim(),
+    price,
+    stock,
+  });
+
+  if (!updatedProduct) {
+    return res.status(404).json({ message: "Product not found" });
+  }
+
+  res.status(200).json(updatedProduct);
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
+  updateProduct,
 };

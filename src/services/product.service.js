@@ -25,8 +25,22 @@ const create = ({ name, price, stock }) => {
   return newProduct;
 };
 
+// Replace an existing product by ID, or return undefined if not found
+const update = (id, { name, price, stock }) => {
+  const index = products.findIndex((product) => product.id === id);
+
+  if (index === -1) {
+    return undefined;
+  }
+
+  const updatedProduct = { id, name, price, stock };
+  products[index] = updatedProduct;
+  return updatedProduct;
+};
+
 module.exports = {
   getAll,
   getById,
   create,
+  update,
 };
