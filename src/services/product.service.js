@@ -10,6 +10,12 @@ const getAll = () => {
   return products;
 };
 
+// Return a single product by ID, or undefined if not found
+const getById = (id) => {
+  return products.find((product) => product.id === id);
+};
+
 module.exports = {
   getAll,
+  getById,
 };

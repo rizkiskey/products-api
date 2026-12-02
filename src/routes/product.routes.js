@@ -6,4 +6,7 @@ const router = express.Router();
 // GET /products - list all products
 router.get("/", productController.getAllProducts);
 
+// GET /products/:id - get a single product
+router.get("/:id", productController.getProductById);
+
 module.exports = router;
