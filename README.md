@@ -21,7 +21,7 @@ A simple REST API for managing a product list, built with Node.js and Express.
 ### Installation
 
 ```bash
-git clone <https://github.com/rizkiskey/products-api.git
+git clone https://github.com/rizkiskey/products-api.git
 cd products-api
 npm install
 ```
